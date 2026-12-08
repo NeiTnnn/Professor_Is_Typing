@@ -18,6 +18,7 @@ test-results/
 /AGENTS.md
 /START_HERE.md
 /PROGRESS.md
+/frontend/runs/
 
 # Local databases
 *.sqlite
@@ -34,4 +35,3 @@ test-results/
 # Local operating system files
 .DS_Store
 Thumbs.db
-/frontend/runs/
