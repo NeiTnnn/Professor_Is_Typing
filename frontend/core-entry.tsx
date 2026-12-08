@@ -74,11 +74,13 @@ export function CoreEntryFlow({ characterId, backgroundStory, renderBackground, 
           data-notice-animate={notificationVisits.current.has(notificationKey) ? 'false' : 'true'}>
           <p className="core-prologue-notice-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z" /><path d="M7 9h10M7 13h7" /></svg>
-            <strong>收到一則新訊息</strong><span className="core-prologue-unread" aria-hidden="true" />
+            <strong>收到新訊息</strong>
           </p>
           <div className="core-prologue-preview">
             <span className="professor-portrait" aria-hidden="true">{chosen.avatar}</span>
-            <div><strong>{chosen.name}</strong><p>{chosen.openingMessage}</p></div>
+            <div className="core-prologue-preview-content"><strong>{chosen.name}</strong><p>{chosen.openingMessage}</p></div>
+            {chosen.openingMessageCount !== undefined && chosen.openingMessageCount > 0 &&
+              <span className="core-prologue-unread" aria-label={`${chosen.openingMessageCount} 則未讀訊息`}>{chosen.openingMessageCount}</span>}
           </div>
         </aside>}
         <div className="sheet-actions">

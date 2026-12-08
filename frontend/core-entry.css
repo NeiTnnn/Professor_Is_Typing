@@ -26,11 +26,13 @@
 .core-prologue-notice { margin: 1.5rem 0 2rem; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--game-notice-border); border-radius: 14px; background: var(--game-support); }
 .core-prologue-notice-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; color: var(--game-notice-text); }
 .core-prologue-notice-title svg { width: 20px; height: 20px; flex: none; }
-.core-prologue-unread { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--game-primary); }
-.core-prologue-preview { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid var(--game-border); border-radius: 12px; background: var(--game-surface); color: var(--game-text); }
+.core-prologue-unread { display: grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 7px; flex: none; border-radius: 999px; background: var(--game-brand); color: var(--game-surface); }
+.core-prologue-preview { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--game-border); border-radius: 12px; background: var(--game-surface); color: var(--game-text); }
 .core-prologue-preview > div { min-width: 0; overflow-wrap: anywhere; }
+.core-prologue-preview-content { flex: 1; }
+.core-laboratory-card:not(.core-laboratory-unavailable) .professor-portrait,
 .core-prologue-preview .professor-portrait { background: var(--game-surface); color: var(--game-text); border: 1px solid var(--game-border); }
-.core-prologue-preview p { margin: .4rem 0 0; }
+.core-prologue-preview p { margin: .4rem 0 0; color: var(--game-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .core-prologue-notice[data-notice-animate="true"] { animation: core-prologue-notice-arrive 400ms ease-out both; }
 @keyframes core-prologue-notice-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .core-prologue-notice[data-notice-animate="true"] { animation: none; } }

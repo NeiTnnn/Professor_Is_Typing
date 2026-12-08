@@ -8,7 +8,7 @@ import { CoreEndingReveal } from './core-ending-reveal.tsx'
 import { scheduleEndingReveal } from './core-ending-timing.ts'
 import { savedChatTheme, saveChatTheme } from './core-chat-theme.ts'
 import type { ChatTheme } from './core-chat-theme.ts'
-import { playProfessorBatch } from './core-playback.ts'
+import { playProfessorBatch, scheduleProfessorRead } from './core-playback.ts'
 import { emotionColor } from './core-emotion.ts'
 import { assistanceTipDismissed, dismissAssistanceTip, savedFeedbackMode, saveFeedbackMode, showAssistanceTip } from './core-assistance.ts'
 import type { FeedbackMode } from './core-assistance.ts'
@@ -96,6 +96,8 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
   const [chatTheme, setChatTheme] = useState<ChatTheme>(savedChatTheme)
   const [visibleCount, setVisibleCount] = useState(restored?.messages.length ?? 0)
   const [playing, setPlaying] = useState(false)
+  const [professorRead, setProfessorRead] = useState(false)
+  const [readThrough, setReadThrough] = useState((restored?.messages.length ?? 0) - 1)
   const [tipDismissed, setTipDismissed] = useState(assistanceTipDismissed)
   const [debug, setDebug] = useState<Debug>()
   const [debugError, setDebugError] = useState('')
@@ -110,10 +112,13 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
   const messageLog = useRef<HTMLDivElement>(null)
   const cancelEndingReveal = useRef<() => void>(() => {})
   const cancelPlayback = useRef<() => void>(() => {})
+  const cancelReadStatus = useRef<() => void>(() => {})
 
   async function load(restore: boolean) {
     cancelEndingReveal.current()
     cancelPlayback.current()
+    cancelReadStatus.current()
+    setProfessorRead(false)
     setPlaying(false)
     const epoch = ++generation.current
     setBusy(true)
@@ -146,6 +151,7 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
       // Loading a completed save preserves reading position and never replays its reveal.
       if (next.outcome) seenEndings.current.add(next.id)
       setVisibleCount(next.messages.length)
+      setReadThrough(next.messages.length - 1)
       setGame(next)
     } catch (failure) {
       if (generation.current === epoch) setError(messageOf(failure))
@@ -160,7 +166,7 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
 
   useEffect(() => {
     void load(true)
-    return () => { generation.current++; cancelPlayback.current() }
+    return () => { generation.current++; cancelPlayback.current(); cancelReadStatus.current() }
   }, [])
 
   useEffect(() => {
@@ -190,7 +196,7 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
     return () => { active = false }
   }, [showDebug, game?.id, game?.turnCount, game?.reviewStatus, busy])
 
-  useEffect(() => { bottom.current?.scrollIntoView({ block: 'nearest' }) }, [game?.id, game?.turnCount, pending, visibleCount])
+  useEffect(() => { bottom.current?.scrollIntoView({ block: 'nearest' }) }, [game?.id, game?.turnCount, pending, visibleCount, professorRead])
 
   useEffect(() => {
     if (!game?.outcome || !game.ending || busy || pending || opening || playing || visibleCount < game.messages.length || seenEndings.current.has(game.id)) return
@@ -227,6 +233,13 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
     operation.current = true
     setPending(clean)
     setError('')
+    cancelReadStatus.current()
+    setProfessorRead(false)
+    cancelReadStatus.current = scheduleProfessorRead(() => {
+      if (generation.current !== epoch) return
+      setReadThrough(game.messages.length)
+      setProfessorRead(true)
+    })
     try {
       const next = await call<CoreView>(gamePath(game.id) + '/turns', {
         id: request.current.id, turnCount: game.turnCount, text: clean,
@@ -245,6 +258,9 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
       setText('')
     } catch (failure) {
       if (generation.current !== epoch) return
+      cancelReadStatus.current()
+      setProfessorRead(false)
+      setReadThrough(current => Math.min(current, game.messages.length - 1))
       if (failure instanceof CoreError && (failure.code === 'stale' || failure.code === 'terminal')) {
         const latest = await call<CoreView>(gamePath(game.id)).catch(() => undefined)
         if (latest && generation.current === epoch) { setGame(latest); setVisibleCount(latest.messages.length) }
@@ -354,13 +370,14 @@ export function CoreChat({ characterId, restored, direct = false, onEntry }: {
               {message.role === 'professor' && <span className="core-avatar-slot" aria-hidden="true">
                 {(index === 0 || game.messages[index - 1].role !== 'professor') && <span className="core-message-avatar">徐</span>}
               </span>}
+              {message.role === 'player' && index <= readThrough && <span className="core-read-receipt">已讀</span>}
               <div className={'core-bubble is-' + message.role}><span className="sr-only">{message.role === 'player' ? '你：' : '徐教授：'}</span>{message.text}</div>
             </div>,
             ...(feedbackMode !== 'immersive' && message.feedback ? [...message.feedback.mood, ...(feedbackMode === 'assisted' ? message.feedback.events : [])]
               .map((line, item) => <p className="core-feedback-marker" key={`${index}-feedback-${item}`}>{line}</p>) : []),
           ])}
-          {pending && <div className="core-message-row is-player"><div className="core-bubble is-player"><span className="sr-only">你：</span>{pending}</div></div>}
-          {(pending || playing) && <p className="core-typing" role="status"><span aria-hidden="true"><i /><i /><i /></span> 徐教授正在輸入…</p>}
+          {pending && <div className="core-message-row is-player">{professorRead && <span className="core-read-receipt">已讀</span>}<div className="core-bubble is-player"><span className="sr-only">你：</span>{pending}</div></div>}
+          {professorRead && (pending || playing) && <p className="core-typing" role="status"><span aria-hidden="true"><i /><i /><i /></span> 徐教授正在輸入…</p>}
           <div ref={bottom} />
         </div>
 

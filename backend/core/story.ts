@@ -43,5 +43,6 @@ export const xuBackgroundProfile = {
 } satisfies Omit<CorePublicProfessor, 'openingEvent'>
 export const xuPublicProfile: CorePublicProfessor = {
   ...xuBackgroundProfile, openingEvent: '你昨天本來應該交一份報告。今天，徐教授突然傳來一則訊息。',
-  openingMessage: xu.opening[0],
+  openingMessage: xu.opening.at(-1),
+  openingMessageCount: xu.opening.length,
 }

@@ -15,6 +15,7 @@ export type CorePublicProfessor = {
   studentImpression: string
   openingEvent: string
   openingMessage?: string
+  openingMessageCount?: number
 }
 export type CoreStatus = {
   provider: CoreProvider
