@@ -313,5 +313,3 @@ Mock 模式不會呼叫 OpenAI API，也不會產生 API 費用。
 IAI Homework 5 · Lab 2.2
 
 National Taiwan University
-
-Student ID: B14902108
