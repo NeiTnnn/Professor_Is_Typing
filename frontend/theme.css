@@ -1,0 +1,88 @@
+:root {
+  --game-bg: #F5F6F7;
+  --game-surface: #FFFFFF;
+  --game-surface-secondary: #F3F5F4;
+  --game-support: #EDF2F8;
+  --game-border: #CBD2D9;
+  --game-input-border: #B8C2CC;
+  --game-separator: #DDE2E7;
+  --game-focus-border: #06C755;
+  --game-selected-border: #06C755;
+  --game-notice-border: #B3C5DB;
+  --game-notice-text: #46668D;
+  --game-primary: #06C755;
+  --game-brand: #2DBE60;
+  --game-accent: #168B50;
+  --game-text: #25282B;
+  /* A deeper baseline grey keeps small text readable on white. */
+  --game-text-secondary: #65707B;
+  --game-professor-bubble: #FFFFFF;
+  --game-player-bubble: #8DE055;
+  --game-player-text: #20321A;
+  --game-success: #168B50;
+  --game-warning: #C65353;
+  --game-danger: #C65353;
+  --game-ending-reconciliation: #168B50;
+  --game-ending-secret: #AE8939;
+  --game-ending-departure: #607B9E;
+  --game-anger: #D36A67;
+  --game-trust: #159C53;
+  --game-pursuit: #688FBE;
+  --game-on-primary: #10351F;
+  --game-primary-hover: #05B84D;
+  --game-surface-hover: #EAF0ED;
+  --game-shadow: #2637470D;
+  --game-backdrop: #18283870;
+  --game-emotion-uneasy: #879C52;
+  --game-emotion-stern: #9D7E43;
+  --game-emotion-angry: #C67B44;
+  /* Compatibility aliases keep existing component layout and selectors intact. */
+  --paper: var(--game-surface);
+  --ink: var(--game-text);
+  --muted: var(--game-text-secondary);
+  --accent: var(--game-accent);
+  --line: var(--game-separator);
+  --core-ink: var(--game-text);
+  --core-green: var(--game-primary);
+  --core-muted: var(--game-text-secondary);
+  --core-line: var(--game-border);
+  color: var(--game-text);
+  background: var(--game-bg);
+  color-scheme: light;
+}
+
+/* Only the actual conversation container opts in; all surrounding pages stay light. */
+.core-chat[data-chat-theme] {
+  --chat-bg: #91A9CA;
+  --chat-surface: #FFFFFF;
+  --chat-professor: #FFFFFF;
+  --chat-player: #8DE055;
+  --chat-player-text: #20321A;
+  --chat-text: #25282B;
+  --chat-secondary: #65707B;
+  --chat-meta: #344B69;
+  --chat-input: #F1F3F4;
+  --chat-border: var(--game-border);
+  --chat-input-border: var(--game-input-border);
+  --chat-separator: var(--game-separator);
+  --chat-date: #607D9F;
+  color-scheme: light;
+}
+.core-chat[data-chat-theme="dark"] {
+  --chat-bg: #181C21;
+  --chat-surface: #25292E;
+  --chat-professor: #30363D;
+  --chat-text: #EDF0F2;
+  --chat-secondary: #A0AAB5;
+  --chat-meta: #929DAA;
+  --chat-input: #343A40;
+  --chat-border: #48515B;
+  --chat-input-border: #58636F;
+  --chat-separator: #383F47;
+  --chat-date: #30363D;
+  color-scheme: dark;
+}
+
+button:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
+button, select, input, textarea, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--game-player-bubble); color: var(--game-player-text); }

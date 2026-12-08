@@ -1,0 +1,37 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/*
+!data/.gitkeep
+!data/professors/
+.npm-cache/
+runs/*
+!runs/.gitkeep
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local developer reports and historical development records
+/dev-records/
+/AGENTS.md
+/START_HERE.md
+/PROGRESS.md
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Local operating system files
+.DS_Store
+Thumbs.db
+/frontend/runs/

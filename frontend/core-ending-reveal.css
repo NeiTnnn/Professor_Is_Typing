@@ -1,0 +1,60 @@
+.core-ending-reveal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.6rem, 5vw, 3rem);
+  border: 1px solid var(--game-border);
+  border-top: 2px solid var(--ending-accent);
+  border-radius: 20px;
+  color: var(--game-text);
+  background: var(--game-surface);
+  box-shadow: 0 10px 40px var(--game-shadow);
+  text-align: center;
+  font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+.core-ending-reveal:not([open]) { display: none; }
+.core-ending-reveal[open] { animation: core-ending-arrive 500ms ease-out both; }
+.core-ending-reveal::backdrop {
+  background: var(--game-backdrop);
+  backdrop-filter: blur(4px);
+  animation: core-ending-dim 500ms ease-out both;
+}
+.core-ending-close {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--game-text-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.core-ending-close:hover { background: var(--game-surface-secondary); }
+.core-ending-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: .25rem auto 1.4rem; border: 1px solid var(--game-border); border-radius: 50%; color: var(--ending-accent); background: var(--game-surface-secondary); }
+.core-ending-icon svg { width: 46px; height: 46px; }
+.core-ending-english { margin: 0 0 1.2rem; color: var(--game-text-secondary); font-size: .68rem; font-weight: 600; letter-spacing: .18em; line-height: 1.8; }
+.core-ending-type { margin: 0 0 .5rem; color: var(--game-text-secondary); font-size: .8rem; letter-spacing: .15em; }
+.core-ending-reveal h2 { margin: 0 0 1.1rem; color: var(--ending-accent); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.35; font-weight: 750; text-wrap: balance; }
+.core-ending-description { margin: 0; font-size: .97rem; line-height: 1.8; text-wrap: pretty; }
+.core-ending-hint { margin: 1.8rem 0 1.3rem; color: var(--game-text-secondary); font-size: .8rem; line-height: 1.8; text-wrap: pretty; }
+.core-ending-review-button { min-height: 46px; width: 100%; border: 1px solid transparent; border-radius: 10px; padding: .7rem 1rem; background: var(--game-primary); color: var(--game-on-primary); font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer; }
+.core-ending-review-button:hover { filter: brightness(1.08); }
+.core-ending-reveal button:focus-visible { outline: 2px solid var(--ending-accent); outline-offset: 4px; }
+.core-ending-access { display: flex; justify-content: flex-end; margin-top: .65rem; }
+.core-ending-trigger { min-height: 36px; padding: .25rem .3rem; border: 0; color: var(--game-text-secondary); background: transparent; font: inherit; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.core-review-region { scroll-margin-top: 1rem; }
+.core-review-region:focus { outline: none; }
+@keyframes core-ending-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes core-ending-dim { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .core-ending-reveal[open], .core-ending-reveal::backdrop { animation: none; }
+}

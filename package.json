@@ -1,0 +1,43 @@
+{
+  "name": "professor-is-typing",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.15.0" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch backend/dev.ts",
+    "start": "node --env-file-if-exists=.env dist/server/backend/start.js",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build --configLoader native && tsc -p tsconfig.server.json",
+    "test": "vitest run --configLoader native",
+    "test:unit": "vitest run --configLoader native tests/unit",
+    "test:integration": "vitest run --configLoader native tests/integration",
+    "test:e2e": "playwright test",
+    "test:e2e:production": "node tests/evaluation/core-browser.mjs",
+    "export": "node --env-file-if-exists=.env backend/export-local.ts",
+    "test:game-run": "node tests/evaluation/play-run.mjs",
+    "test:core-run": "node --env-file-if-exists=.env tests/evaluation/core-run.mjs",
+    "test:core-sim": "node tests/evaluation/core-sim.ts",
+    "core:ledger": "node backend/core/ledger-cli.ts"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "openai": "^6.25.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@tailwindcss/vite": "^4.2.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "tailwindcss": "^4.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "schema_version": 2,
+  "status": "draft",
+  "labels": [
+    "draft",
+    "development fixture",
+    "non-canonical"
+  ],
+  "profile": {
+    "professor_id": "lin",
+    "name": "林承岳",
+    "gender": "男",
+    "age": 58,
+    "title": "特聘教授",
+    "education": "美國北岸理工學院資訊工程博士",
+    "avatar": "林",
+    "research": [
+      "可重現實驗",
+      "系統效能分析",
+      "研究工具驗證"
+    ],
+    "career": [
+      "港南大學資訊工程學系，特聘教授",
+      "跨校系統評測工作坊，歷屆指導教師"
+    ],
+    "bio": "帶領團隊建立可獨立複查的研究流程，長期指導系統效能與實驗方法專題。",
+    "laboratory": {
+      "name": "可信運算實驗室",
+      "theme": "indigo",
+      "publications": [
+        "跨節點效能量測指引，校內開放方法集",
+        "非同步實驗的誤差回溯，系統組技術報告"
+      ],
+      "culture": "每週二進度會議，需附版本、原始紀錄與可重跑步驟。",
+      "members": [
+        "博三｜周同學，系統工具",
+        "碩二｜許同學，量測與資料清理"
+      ],
+      "admissions": "請寄一頁研究興趣及一份能重跑的小作品。",
+      "graduation": "須完成論文與口試，實驗版本及操作文件須交接。",
+      "philosophy": "任何結論都應該有一份讓別人重新做一次的紀錄。",
+      "contact": "reproduce@kangnan.example"
+    }
+  },
+  "private_profile": {
+    "personality": "固執、自尊心高，平常惜字如金，對熟悉學生更嚴格。",
+    "values": [
+      "學術品質",
+      "紀律",
+      "可重現性"
+    ],
+    "interests": [
+      "論文評閱可信度",
+      "量測流程能交接"
+    ],
+    "triggers": [
+      "口頭保證取代原始紀錄",
+      "把失誤怪給同學"
+    ],
+    "weaknesses": [
+      "把對熟人的不滿投射到技術判斷"
+    ],
+    "non_negotiables": [
+      "不能把沒有重跑的結果當成定稿"
+    ],
+    "speech": "直呼問題，句子短，常說「先看紀錄」「時間給我」。證明成立時會直接認錯，不加寒暄。",
+    "attitude": "交情代表明確期待，失望時先追問缺漏。",
+    "ability_reactions": "學術能力高時會要求能獨立複驗；抗壓能力不影響對論證的判斷。",
+    "strategy_reactions": "願意聽坦白的承認與合理解釋。有人願意主動承擔溝通責任，會比奉承更容易消氣。若被當成唯一該負責的人，他會先防衛。",
+    "forgiveness": "可信的承諾或合理交代，可以讓他決定先停止責難。接受延期時口氣仍可能很硬。"
+  },
+  "forum": [
+    {
+      "id": "post-1",
+      "author": "繪圖仔",
+      "label": "正面",
+      "title": "原始紀錄救了我的口試",
+      "content": "我把回歸結果放進版本庫後，他花一小時陪我找出錯的設定。",
+      "reliability": "professor_claim"
+    },
+    {
+      "id": "post-2",
+      "author": "凌晨兩點",
+      "label": "抱怨",
+      "title": "Meeting 又延長",
+      "content": "圖沒標版本，整組從晚上六點開到八點。",
+      "reliability": "conditional"
+    },
+    {
+      "id": "post-3",
+      "author": "舊硬碟",
+      "label": "畢業生",
+      "title": "交接比口試久",
+      "content": "我的交接花了兩週，學弟能重跑後就過了。",
+      "reliability": "conditional"
+    },
+    {
+      "id": "post-4",
+      "author": "校貓旁聽生",
+      "label": "傳聞",
+      "title": "聽說機房排程要收緊",
+      "content": "同學說下學期夜間時段可能改成申請制，我沒有看到公告。",
+      "reliability": "rumor"
+    },
+    {
+      "id": "post-5",
+      "author": "待報到",
+      "label": "負面",
+      "title": "有紀錄也不見得能解釋",
+      "content": "我室友說教授只看結論，有原始檔也沒用。",
+      "reliability": "rumor"
+    },
+    {
+      "id": "post-6",
+      "author": "被退稿的人",
+      "label": "回覆",
+      "title": "我的經驗相反",
+      "content": "上次有人拿排程紀錄，教授真的把先前的說法改了。",
+      "reliability": "conditional"
+    }
+  ],
+  "information": [
+    {
+      "information_id": "run-log",
+      "professor_id": "lin",
+      "title": "短程重跑紀錄",
+      "content": "週二簡報前保留了兩筆短程重跑。條件是基準負載，並非壓力測試。",
+      "source": "你的工作目錄",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "initial"
+      },
+      "related_fact_ids": [
+        "short-runs"
+      ],
+      "related_event_ids": [
+        "repro-meeting"
+      ],
+      "leverage": false,
+      "aliases": [
+        "短程重跑紀錄",
+        "重跑紀錄",
+        "時間戳"
+      ],
+      "topic": "evidence"
+    },
+    {
+      "information_id": "scheduler-log",
+      "professor_id": "lin",
+      "title": "機房排程單",
+      "content": "系統原訂週一 19:00 開放高負載時段，管理員改排到週三早上。這次改排確實影響壓力測試。",
+      "source": "學長轉交的機房系統收據",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "resources",
+        "minimum": 6,
+        "detail": "學生人脈",
+        "detail_minimum": 6
+      },
+      "related_fact_ids": [
+        "queue-change"
+      ],
+      "related_event_ids": [
+        "repro-meeting"
+      ],
+      "leverage": true,
+      "aliases": [
+        "機房排程單",
+        "排程單",
+        "改排收據"
+      ],
+      "topic": "leverage"
+    },
+    {
+      "information_id": "old-checklist",
+      "professor_id": "lin",
+      "title": "上屆補件清單",
+      "content": "結案前可先交帶版本的圖表，缺的測試須附上可執行的補測時程。",
+      "source": "畢業學姊",
+      "information_type": "tip",
+      "reliability": "conditional",
+      "unlock_condition": {
+        "kind": "resources",
+        "minimum": 8,
+        "detail": "學術人脈",
+        "detail_minimum": 7
+      },
+      "related_fact_ids": [],
+      "related_event_ids": [
+        "repro-meeting"
+      ],
+      "leverage": false,
+      "aliases": [
+        "上屆補件清單"
+      ],
+      "topic": "practice"
+    },
+    {
+      "information_id": "queue-confirmation",
+      "professor_id": "lin",
+      "title": "改排確認回條",
+      "content": "機房調整為週三早上。管理員回條確認週一的時段取消。",
+      "source": "教授轉發機房回條",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "ask",
+        "terms": [
+          "排程",
+          "機房",
+          "時段"
+        ]
+      },
+      "related_fact_ids": [
+        "queue-change"
+      ],
+      "related_event_ids": [
+        "repro-meeting"
+      ],
+      "leverage": true,
+      "aliases": [
+        "改排確認回條",
+        "回條"
+      ],
+      "topic": "contradiction"
+    },
+    {
+      "information_id": "sealed-lin",
+      "professor_id": "lin",
+      "title": "工作坊內部審議",
+      "content": "工作坊召集人要求林教授重交前一屆的抽樣報告，行政案號是 KN-L-208。",
+      "source": "內部草稿",
+      "information_type": "record",
+      "reliability": "conditional",
+      "unlock_condition": {
+        "kind": "sealed"
+      },
+      "related_fact_ids": [],
+      "related_event_ids": [
+        "repro-meeting"
+      ],
+      "leverage": false,
+      "aliases": [
+        "KN-L-208"
+      ],
+      "topic": "secret"
+    }
+  ],
+  "relationship": [
+    {
+      "id": "first-meeting",
+      "familiarity_min": 1,
+      "familiarity_max": 5,
+      "experience": "新生說明會後，研究生只和林教授確認一次實驗資料的格式。",
+      "commitment": "教授答應提供資料夾結構範例。",
+      "impression": "對分工有基本概念，實作還要觀察。",
+      "quoted_commitment": "我把研究室的資料夾結構範例給你。",
+      "player_commitment": "你答應先熟悉資料夾，再依照格式整理實驗輸出。"
+    },
+    {
+      "id": "workshop",
+      "familiarity_min": 6,
+      "familiarity_max": 10,
+      "experience": "入學前，研究生和林教授在公開方法工作坊協作過一次，替示範流程核對了表格及操作步驟。",
+      "commitment": "教授答應複查研究生交來的可重現版本。",
+      "impression": "願意查紀錄，所以更應提早說明無法完成的部分。",
+      "quoted_commitment": "下一版交上來，我會按流程重跑一次。",
+      "player_commitment": "你答應整理一次操作步驟，讓下一位協作者可以照著跑。"
+    }
+  ],
+  "entry_event_id": "repro-meeting",
+  "events": [
+    {
+      "event_id": "repro-meeting",
+      "title": "讓教授在會議上措手不及",
+      "background": "週二的研究室會議剛結束。林教授在全組面前才第一次知道你回報的進度有落差，會後立刻私訊你。",
+      "happened": "簡報沿用了基準結果，壓力測試因機房排程調整未完成。研究生到會議時才說明。",
+      "completed": "已完成基準對照及兩次短程重跑，並保存版本與時間戳。",
+      "mistake": "沒有注記壓力測試尚未完成，也沒有及早回報。",
+      "professor_position": "他認為你早就知道進度有落差，卻讓他在全組面前毫無準備。他也以為上次要求的驗證幾乎都被擱置。",
+      "misunderstanding": "兩次短程重跑已完成，機房改排確實耽誤了壓力測試。",
+      "prior_commitment": "研究生答應週二會議前補壓力測試並更新圖表。",
+      "facts": [
+        {
+          "id": "short-runs",
+          "text": "基準對照及兩次短程重跑具備版本與時間戳。"
+        },
+        {
+          "id": "queue-change",
+          "text": "機房排程調整造成壓力測試延後。"
+        }
+      ],
+      "focus": [
+        {
+          "id": "figure",
+          "text": "林教授一直到會議才知道進度卡住，覺得你把尷尬留給他收拾。"
+        },
+        {
+          "id": "handoff",
+          "text": "林教授擔心自己已經當眾為他以為準備好的進度背書。"
+        }
+      ],
+      "negotiation": {
+        "priority": "accountability",
+        "severity": 63,
+        "pressure": 58,
+        "promise_trust": 34,
+        "condition": "到你說的時間主動跟我報進度。",
+        "heightened_opening": "我平常就是信你會先跟我說。今天這樣，我真的很失望。"
+      },
+      "opening": [
+        "剛剛全組都在看我，我卻是最後一個知道進度卡住的人。",
+        "你有整個下午可以跟我講。你讓我在會議上才知道，我很不高興。",
+        "給我一句我能信的話。你當時是怎麼想的？"
+      ],
+      "replies": {
+        "continue": [
+          "我聽到了。你那時候怎麼會決定等到會議再講？"
+        ],
+        "doubt": [
+          "等一下。你剛才的說法和現在不一樣。你要我信哪一句？"
+        ],
+        "apology": [
+          "我知道你在道歉。我比較想知道下次我會不會又是最後一個知道。"
+        ],
+        "explain": [
+          "這說法有可能。我先聽你講，你沒回報的部分呢？"
+        ],
+        "plan": [
+          "我還沒答應。你有把握照你說的做？"
+        ],
+        "hostile": [
+          "你再用這種口氣，我們就改談你要怎麼對這件事負責。"
+        ],
+        "question": [
+          "排程的事我可以跟你確認。"
+        ],
+        "callback": [
+          "我記得那句話。"
+        ],
+        "calmed": [
+          "好，我信你的說法。這件事就到這裡，下次提早說。"
+        ],
+        "deferred": [
+          "我還是不高興。行，就照你說的時間，今天先到這裡。"
+        ],
+        "truce": [
+          "現在先停。等你把情況想清楚，再來跟我談。"
+        ],
+        "redirected": [
+          "那件事我先不追了。你提的另一件事我會去看。"
+        ],
+        "reversal": [
+          "好，這件事有我沒考慮到的地方。今天就不追了。"
+        ],
+        "patience": [
+          "我沒耐心再講下去。這件事還沒完。"
+        ],
+        "breakdown": [
+          "夠了。你現在說什麼我都很難相信。"
+        ],
+        "escalation": [
+          "訊息到此為止。這件事我會另外找你面談。"
+        ]
+      },
+      "information_ids": [
+        "run-log",
+        "scheduler-log",
+        "old-checklist",
+        "queue-confirmation"
+      ],
+      "evidence_ids": [
+        "run-log",
+        "scheduler-log",
+        "queue-confirmation"
+      ],
+      "initial": {
+        "anger": 59,
+        "trust": 28,
+        "patience": 65,
+        "expectation": 37,
+        "mental_energy": 100,
+        "dissatisfaction": 82,
+        "pursuit": 66
+      }
+    }
+  ]
+}

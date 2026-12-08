@@ -1,0 +1,390 @@
+{
+  "schema_version": 2,
+  "status": "draft",
+  "labels": [
+    "draft",
+    "development fixture",
+    "non-canonical"
+  ],
+  "profile": {
+    "professor_id": "hsu",
+    "name": "許映彤",
+    "gender": "女",
+    "age": 39,
+    "title": "副教授",
+    "education": "東陲大學資訊管理博士",
+    "avatar": "許",
+    "research": [
+      "人機互動",
+      "產學試點",
+      "數位工作流程"
+    ],
+    "career": [
+      "港南大學資訊管理學系，副教授",
+      "跨領域共創中心，合作計畫主持人"
+    ],
+    "bio": "與公共服務及設計團隊合作，研究試點如何從第一版原型走到可被交接的服務。",
+    "laboratory": {
+      "name": "協作設計研究室",
+      "theme": "teal",
+      "publications": [
+        "跨團隊資訊交接，合作研究期刊",
+        "從原型到試點，校內設計方法集"
+      ],
+      "culture": "週五檢視合作里程碑，專案成員輪流記錄對外承諾。",
+      "members": [
+        "博二｜葉同學，田野研究",
+        "碩二｜高同學，原型與交付"
+      ],
+      "admissions": "請準備一件小組作品，說明你的分工與交付方式。",
+      "graduation": "須完成論文、口試及研究材料交接，產學資料需依合作條件整理。",
+      "philosophy": "先談好要交什麼、由誰接手，團隊才有空間調整。",
+      "contact": "collab@kangnan.example"
+    }
+  },
+  "private_profile": {
+    "personality": "表面親切，遇到失約會拿共同責任和對外聲譽加壓。",
+    "values": [
+      "效率",
+      "責任",
+      "對外可信度"
+    ],
+    "interests": [
+      "合作方續約",
+      "試點能如期展示"
+    ],
+    "triggers": [
+      "突然失約",
+      "讓對方從其他窗口得知壞消息"
+    ],
+    "weaknesses": [
+      "合作計畫的延續和外界口碑"
+    ],
+    "non_negotiables": [
+      "禁止代合作方同意範圍或私自保證日期"
+    ],
+    "speech": "多用「我們」「你能幫我確認嗎」，客氣而明確，常問何時能得到可對外轉交的版本。",
+    "attitude": "懂得分工的學生會有空間，但必須主動回報。",
+    "ability_reactions": "用明確責任分工評估能力；抗壓不會讓不實承諾成立。",
+    "strategy_reactions": "很在意有人主動處理外部窗口或替她保住對外說法。願意談交換，對越權替合作方答應日期格外警惕。",
+    "forgiveness": "主動回報、有可信的時間與不越權的分工，有機會換取她先把對外壓力接下來。"
+  },
+  "forum": [
+    {
+      "id": "post-1",
+      "author": "下班去散步",
+      "label": "正面",
+      "title": "提早開口可以調範圍",
+      "content": "我週二說有風險，教授當天協助我切成兩個里程碑。",
+      "reliability": "conditional"
+    },
+    {
+      "id": "post-2",
+      "author": "過期便當",
+      "label": "抱怨",
+      "title": "她說的『一起扛』",
+      "content": "最後要寄說明信的人還是我，已經第三次了。",
+      "reliability": "conditional"
+    },
+    {
+      "id": "post-3",
+      "author": "前任窗口",
+      "label": "畢業生",
+      "title": "把每次承諾寫下來",
+      "content": "寄完簡短紀要她會回覆，結案時幫了我很大的忙。",
+      "reliability": "conditional"
+    },
+    {
+      "id": "post-4",
+      "author": "傳達室影子",
+      "label": "傳聞",
+      "title": "大概明年會停合作",
+      "content": "同組有人說對方在問別間實驗室，還沒聽到正式消息。",
+      "reliability": "rumor"
+    },
+    {
+      "id": "post-5",
+      "author": "試點頭套",
+      "label": "負面",
+      "title": "範圍好像只能加",
+      "content": "我沒看過她接受縮範圍，每次開會就多幾項。",
+      "reliability": "rumor"
+    },
+    {
+      "id": "post-6",
+      "author": "修稿路人",
+      "label": "回覆",
+      "title": "我們就有縮過",
+      "content": "上次先交展示版，還沒串的功能另外排，合作方同意。",
+      "reliability": "conditional"
+    }
+  ],
+  "information": [
+    {
+      "information_id": "draft-history",
+      "professor_id": "hsu",
+      "title": "展示稿版本紀錄",
+      "content": "共用資料夾在週五 15:42 保存了可展示的初版。操作流程仍是草稿。",
+      "source": "共用資料夾",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "initial"
+      },
+      "related_fact_ids": [
+        "demo-draft"
+      ],
+      "related_event_ids": [
+        "partner-delivery"
+      ],
+      "leverage": false,
+      "aliases": [
+        "展示稿版本紀錄",
+        "版本紀錄",
+        "15:42"
+      ],
+      "topic": "evidence"
+    },
+    {
+      "information_id": "partner-timestamp",
+      "professor_id": "hsu",
+      "title": "合作方帳號郵件",
+      "content": "合作方於週五 17:28 寄出測試帳號，比約定的交付時間晚。",
+      "source": "校外合作助理轉交的原始郵件",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "resources",
+        "minimum": 6,
+        "detail": "外部機會",
+        "detail_minimum": 6
+      },
+      "related_fact_ids": [
+        "late-account"
+      ],
+      "related_event_ids": [
+        "partner-delivery"
+      ],
+      "leverage": true,
+      "aliases": [
+        "合作方帳號郵件",
+        "原始郵件",
+        "17:28"
+      ],
+      "topic": "leverage"
+    },
+    {
+      "information_id": "pilot-notes",
+      "professor_id": "hsu",
+      "title": "往屆試點紀要",
+      "content": "往屆合作方接受先收展示版，前提是其餘測試有回報人與日期。",
+      "source": "已畢業計畫窗口",
+      "information_type": "promise",
+      "reliability": "conditional",
+      "unlock_condition": {
+        "kind": "resources",
+        "minimum": 8,
+        "detail": "學生人脈",
+        "detail_minimum": 7
+      },
+      "related_fact_ids": [],
+      "related_event_ids": [
+        "partner-delivery"
+      ],
+      "leverage": false,
+      "aliases": [
+        "往屆試點紀要"
+      ],
+      "topic": "prior_promise"
+    },
+    {
+      "information_id": "account-receipt",
+      "professor_id": "hsu",
+      "title": "帳號通知收據",
+      "content": "合作帳號週五 17:28 才建立並寄出。這份收據只證明帳號時間。",
+      "source": "教授轉發合作方收據",
+      "information_type": "evidence",
+      "reliability": "verified",
+      "unlock_condition": {
+        "kind": "ask",
+        "terms": [
+          "帳號",
+          "權限",
+          "通知"
+        ]
+      },
+      "related_fact_ids": [
+        "late-account"
+      ],
+      "related_event_ids": [
+        "partner-delivery"
+      ],
+      "leverage": true,
+      "aliases": [
+        "帳號通知收據",
+        "收據"
+      ],
+      "topic": "contradiction"
+    },
+    {
+      "information_id": "sealed-hsu",
+      "professor_id": "hsu",
+      "title": "續約內部草案",
+      "content": "合作主管希望下次評選改由另一位召集，內部索引為 KN-H-071。",
+      "source": "內部草稿",
+      "information_type": "record",
+      "reliability": "conditional",
+      "unlock_condition": {
+        "kind": "sealed"
+      },
+      "related_fact_ids": [],
+      "related_event_ids": [
+        "partner-delivery"
+      ],
+      "leverage": false,
+      "aliases": [
+        "KN-H-071"
+      ],
+      "topic": "pressure"
+    }
+  ],
+  "relationship": [
+    {
+      "id": "first-meeting",
+      "familiarity_min": 1,
+      "familiarity_max": 5,
+      "experience": "研究生在招生說明會後和許教授對過一次試點的資料夾。",
+      "commitment": "教授答應寄交付項目的清單。",
+      "impression": "對合作流程有興趣，還沒看過獨立交付。",
+      "quoted_commitment": "我會寄一份交付項目的清單給你。",
+      "player_commitment": "你答應收到後確認自己負責的項目。"
+    },
+    {
+      "id": "workshop",
+      "familiarity_min": 6,
+      "familiarity_max": 10,
+      "experience": "入學前，研究生和許教授在跨組展示日核對過試點資料與對外聯絡清單。",
+      "commitment": "教授答應先檢查能對外轉交的版本。",
+      "impression": "做事會留紀錄，因此應該能早一點主動回報風險。",
+      "quoted_commitment": "你先準備能對外轉交的版本，我來看第一版。",
+      "player_commitment": "你答應有無法按時完成的工作時，會先在共用資料夾留下紀錄。"
+    }
+  ],
+  "entry_event_id": "partner-delivery",
+  "events": [
+    {
+      "event_id": "partner-delivery",
+      "title": "那通電話讓教授替你扛了",
+      "background": "週五傍晚，合作方發現交付落空，直接找上許教授。許教授一掛電話就來找你問清楚。",
+      "happened": "展示稿初版已完成，合作方延遲提供測試帳號。研究生未在截止前更新交付狀態，整包沒有上傳。",
+      "completed": "已在共用資料夾完成展示稿初版與操作流程草稿。",
+      "mistake": "截稿前沒有告知教授卡關，也沒有先提交可展示的部分。",
+      "professor_position": "她覺得自己的信用被拿去替你背書，以為你直到最後一刻都沒有準備可展示內容。",
+      "misunderstanding": "展示稿已有第一版，帳號時程確實影響了完整測試。",
+      "prior_commitment": "研究生答應週五 17:00 前上傳產學展示包，有風險需先通知。",
+      "facts": [
+        {
+          "id": "demo-draft",
+          "text": "展示稿初版與操作流程草稿已存入共用資料夾。"
+        },
+        {
+          "id": "late-account",
+          "text": "合作方週五 17:00 後才提供測試帳號。"
+        }
+      ],
+      "focus": [
+        {
+          "id": "scope",
+          "text": "許教授最介意合作方比自己更早發現交付出問題。"
+        },
+        {
+          "id": "handoff",
+          "text": "對外回覆落到許教授身上，她在意的是接下來誰掌握說法與節奏。"
+        }
+      ],
+      "negotiation": {
+        "priority": "coordination",
+        "severity": 61,
+        "pressure": 75,
+        "promise_trust": 39,
+        "condition": "先把你準備怎麼回報告訴我，我來跟合作方說。",
+        "heightened_opening": "我敢把這個窗口交給你，是因為我信你。剛才那通電話讓我很失望。"
+      },
+      "opening": [
+        "合作方剛剛打給我，問我答應的事還算不算數。你知道我當下有多難堪嗎？",
+        "我在電話裡先替你扛了。你連一句提醒都沒有，我很不高興。",
+        "我想先聽你說。為什麼我得從外面的人那裡知道？"
+      ],
+      "replies": {
+        "continue": [
+          "我在聽。你覺得現在對方會怎麼看我們？"
+        ],
+        "doubt": [
+          "你前面告訴我的好像不是這樣。我現在該採信哪一個版本？"
+        ],
+        "apology": [
+          "我收到你的道歉。可等一下我回電話，要怎麼跟人家解釋？"
+        ],
+        "explain": [
+          "好，我可以先採信這個說法。你也想想下次有狀況怎麼讓我先知道。"
+        ],
+        "plan": [
+          "我可以考慮。先讓我知道怎麼回合作方，我不想再替人猜時程。"
+        ],
+        "hostile": [
+          "我還在想怎麼把外面安頓好。你這樣回，我就只能另外處理了。"
+        ],
+        "question": [
+          "帳號的時程我可以轉給你核對。"
+        ],
+        "callback": [
+          "我記得我們過去是這樣講的。"
+        ],
+        "calmed": [
+          "好，我了解了。這件事到這裡，對外我會處理。"
+        ],
+        "deferred": [
+          "好，我先幫你擋一下。照你剛說的時間，今天先這樣。"
+        ],
+        "truce": [
+          "我們先談到這裡。讓我把外面安頓好，有需要再談。"
+        ],
+        "redirected": [
+          "好，那我先去處理你提的那件事。展示包這邊就到這裡。"
+        ],
+        "reversal": [
+          "這一點你說得有道理。我去處理我這邊，今天先到這裡。"
+        ],
+        "patience": [
+          "我現在沒有空繼續這樣來回。這件事還是得再談。"
+        ],
+        "breakdown": [
+          "我們的說法已經對不起來了。我沒辦法再幫你擋。"
+        ],
+        "escalation": [
+          "先別傳了。我會約時間當面處理這件事。"
+        ]
+      },
+      "information_ids": [
+        "draft-history",
+        "partner-timestamp",
+        "pilot-notes",
+        "account-receipt"
+      ],
+      "evidence_ids": [
+        "draft-history",
+        "partner-timestamp",
+        "account-receipt"
+      ],
+      "initial": {
+        "anger": 53,
+        "trust": 31,
+        "patience": 70,
+        "expectation": 34,
+        "mental_energy": 100,
+        "dissatisfaction": 77,
+        "pursuit": 66
+      }
+    }
+  ]
+}
