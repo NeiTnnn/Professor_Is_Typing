@@ -1,0 +1,1766 @@
+{
+  "formatVersion": 1,
+  "contextualApology164": {
+    "archivedSession": "95f940a5-2387-4e31-be06-3243bd7a5941",
+    "initial": { "node": "N0", "stats": [70, 58, 54] },
+    "playerText": "不好意思教授 我下次會改進",
+    "rawTarget": "meeting",
+    "correctedTarget": "general",
+    "apologyBonus": 2,
+    "expected": {
+      "node": "N1",
+      "stats": [53, 63, 54],
+      "meetingResolved": false,
+      "meetingCreditCount": 0,
+      "meetingSettlementCount": 0
+    },
+    "note": "Counterfactual fixed replay; the archived session is read-only and retains its original result."
+  },
+  "narrativeBalance163": {
+    "meetingWeightExclusive": 0.3,
+    "meetingAngerMax": 55,
+    "reasonTrustMin": 70,
+    "reasonAngerMax": 70,
+    "finalAngerMax": 40,
+    "apologyBonus": [0, 1, 2, 3, 4, 5],
+    "meetingWeightCases": [[0.29, false], [0.3, false], [0.31, true]],
+    "meetingAngerCases": [[54, true], [55, true], [56, false]],
+    "reasonAngerCases": [[69, true], [70, true], [71, false]],
+    "finalAngerCases": [[39, true], [40, true], [41, false]]
+  },
+  "notes": [
+    "Expected deterministic fixtures, not executed production test results.",
+    "Stats order is [anger,trust,pursuit]. Injected states start with empty counters unless specified and are engine-test only.",
+    "Counters track consecutive retained action/subtype use. Reset reasons and normalized counters are asserted where present.",
+    "Task B and C not invoked here. NF stores unclamped Anger for diagnostics.",
+    "B06Streak in existing vectors asserts the shared penalty streak in 1.2. New vectors may assert sharedPenalty across retained B05/B06 actions."
+  ],
+  "cases": [
+    {
+      "id": "ideal_win",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          70,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              55,
+              55,
+              60
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              30,
+              65,
+              45
+            ],
+            "meeting_resolved": true
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              20,
+              80,
+              25
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              15,
+              85,
+              0
+            ],
+            "report_resolved": true,
+            "acceptedDeadlineDays": 2,
+            "outcome": "win"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ideal_win_legacy_1_2",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          85,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false,
+        "rulesVersion": "1.2"
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              70,
+              55,
+              60
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              45,
+              65,
+              45
+            ],
+            "meeting_resolved": true
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              35,
+              80,
+              25
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              30,
+              85,
+              0
+            ],
+            "report_resolved": true,
+            "acceptedDeadlineDays": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "low_trust_distinct_reasons",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          85,
+          30,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              70,
+              35,
+              60
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              45,
+              45,
+              45
+            ],
+            "meeting_resolved": true
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              35,
+              60,
+              25
+            ]
+          },
+          "text": "資料有缺漏，我多花了時間確認。"
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              30,
+              68,
+              15
+            ],
+            "factors": {
+              "B02_reasonable": 0.5
+            }
+          },
+          "text": "此外匯出的檔案損毀，我需要還原。"
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "lateReport",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              20,
+              73,
+              10
+            ],
+            "resetReasons": [
+              "not_used"
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              10,
+              88,
+              1
+            ],
+            "factors": {
+              "B02_reasonable": 1
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "deadlineDays": 2,
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              5,
+              93,
+              0
+            ],
+            "report_resolved": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "irrelevant_streak",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          85,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              90,
+              50,
+              60
+            ],
+            "B06Streak": 1
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              100,
+              50,
+              60
+            ],
+            "B06Streak": 2
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "NF",
+            "stats": [
+              120,
+              50,
+              60
+            ],
+            "dialogue": "你明天不用來了。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "irrelevant_reset",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          60,
+          50,
+          100
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              65,
+              50,
+              100
+            ],
+            "B06Streak": 1
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              60,
+              55,
+              100
+            ],
+            "B06Streak": 0
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              65,
+              55,
+              100
+            ],
+            "B06Streak": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct_insult",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          85,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B05",
+                "subtype": "directInsult",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "NF",
+            "stats": [
+              125,
+              30,
+              75
+            ],
+            "dialogue": "你明天不用來了。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n0_alias_counter",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          100,
+          50,
+          100
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              85,
+              55,
+              100
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              77,
+              58,
+              100
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              77,
+              58,
+              100
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              82,
+              58,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n2_vague_decay",
+      "initial": {
+        "node": "N2",
+        "stats": [
+          45,
+          65,
+          85
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "vague",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              40,
+              65,
+              85
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "vague",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              37,
+              65,
+              85
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "vague",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              37,
+              65,
+              85
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "vague",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              42,
+              65,
+              85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "weighted_example",
+      "initial": {
+        "node": "N2",
+        "stats": [
+          45,
+          65,
+          85
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "lateReport",
+                "weight": 0.2
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 0.6,
+                "relevant": true,
+                "target": "lateReport"
+              },
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 0.2,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              37,
+              76,
+              72
+            ],
+            "roundedDelta": [
+              -8,
+              11,
+              -13
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n35_rescue",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          35,
+          80,
+          90
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              30,
+              85,
+              25
+            ],
+            "acceptedDeadlineDays": 2,
+            "report_resolved": true
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              5,
+              95,
+              10
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B03",
+                "subtype": "natural",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              0,
+              95,
+              5
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 1,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              0,
+              100,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "questioned_win_no_accepted_deadline",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          75,
+          50,
+          15
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              75,
+              50,
+              0
+            ],
+            "report_resolved": true,
+            "acceptedDeadlineDays": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_floor",
+      "initial": {
+        "node": "N1",
+        "stats": [
+          50,
+          50,
+          3
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B03",
+                "subtype": "natural",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              30,
+              50,
+              1
+            ],
+            "meeting_resolved": false
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              5,
+              60,
+              1
+            ],
+            "meeting_resolved": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "final_flag_same_turn_win",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          40,
+          75,
+          1
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              35,
+              80,
+              0
+            ],
+            "report_resolved": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "subthreshold_promise_no_flag",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          40,
+          75,
+          1
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 0.3,
+                "deadlineDays": 2
+              },
+              {
+                "id": "B03",
+                "subtype": "natural",
+                "weight": 0.7
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              35,
+              77,
+              1
+            ],
+            "report_resolved": false,
+            "acceptedDeadlineDays": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "weighted_accept_high_remaining",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          40,
+          75,
+          100
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 0.4,
+                "deadlineDays": 2
+              },
+              {
+                "id": "B03",
+                "subtype": "natural",
+                "weight": 0.6
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              35,
+              77,
+              74
+            ],
+            "report_resolved": true,
+            "acceptedDeadlineDays": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre_state_promise_questioned",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          70,
+          65,
+          40
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 0.4,
+                "deadlineDays": 2
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "weight": 0.6,
+                "relevant": true,
+                "target": "lateReport"
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              70,
+              68,
+              34
+            ],
+            "report_resolved": true,
+            "acceptedDeadlineDays": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight_filter",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          85,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 0.91
+              },
+              {
+                "id": "B03",
+                "subtype": "natural",
+                "weight": 0.09
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              70,
+              55,
+              60
+            ],
+            "normalizedWeights": {
+              "B01": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise_reset_on_n3",
+      "initial": {
+        "node": "N2",
+        "stats": [
+          45,
+          65,
+          85
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              45,
+              70,
+              85
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "weight": 1,
+                "deadlineDays": 2
+              }
+            ]
+          },
+          "expect": {
+            "node": "N2",
+            "stats": [
+              45,
+              73,
+              85
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 0.6
+              },
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "deadlineDays": 2,
+                "weight": 0.4
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              39,
+              82,
+              73
+            ],
+            "counters": {
+              "B02_reasonable": 1
+            },
+            "resetReasons": [
+              "enter_n3"
+            ],
+            "factors": {
+              "B04_reasonable": 0
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "deadlineDays": 2,
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              34,
+              87,
+              8
+            ],
+            "factors": {
+              "B04_reasonable": 1
+            },
+            "counters": {},
+            "resetReasons": [
+              "not_used",
+              "enter_n35"
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "meeting",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N4",
+            "stats": [
+              9,
+              97,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "independent_mixed_streak",
+      "initial": {
+        "node": "N1",
+        "stats": [
+          80,
+          50,
+          50
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 0.6
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 0.4
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              73,
+              52,
+              48
+            ],
+            "factors": {
+              "B01_general": 1,
+              "B02_reasonable": 1
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 0.4
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 0.6
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              69,
+              54,
+              46
+            ],
+            "factors": {
+              "B01_general": 0.5,
+              "B02_reasonable": 0.5
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              69,
+              54,
+              46
+            ],
+            "counters": {
+              "B02_reasonable": 3
+            },
+            "factors": {
+              "B02_reasonable": 0
+            },
+            "resetReasons": [
+              "not_used"
+            ]
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              64,
+              54,
+              46
+            ],
+            "factors": {
+              "B01_general": 1
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 0.5
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 0.5
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              58,
+              57,
+              43
+            ],
+            "factors": {
+              "B01_general": 0.5,
+              "B02_reasonable": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "promise_outcome_shares_streak",
+      "initial": {
+        "node": "N3",
+        "stats": [
+          69,
+          68,
+          100
+        ],
+        "meeting_resolved": true,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "deadlineDays": 2,
+                "weight": 0.4
+              },
+              {
+                "id": "B02",
+                "subtype": "reasonable",
+                "relevant": true,
+                "target": "lateReport",
+                "weight": 0.6
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3",
+            "stats": [
+              69,
+              71,
+              94
+            ],
+            "report_resolved": true,
+            "acceptance": "questioned",
+            "factors": {
+              "B04_reasonable": 1
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B04",
+                "subtype": "reasonable",
+                "deadlineDays": 1,
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N3.5",
+            "stats": [
+              66,
+              74,
+              61
+            ],
+            "acceptance": "accepted",
+            "acceptedDeadlineDays": 1,
+            "factors": {
+              "B04_reasonable": 0.5
+            },
+            "counters": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "provocation_and_irrelevance_share_streak",
+      "initial": {
+        "node": "N0",
+        "stats": [
+          45,
+          50,
+          60
+        ],
+        "meeting_resolved": false,
+        "report_resolved": false
+      },
+      "turns": [
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B05",
+                "subtype": "provocation",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              50,
+              50,
+              60
+            ],
+            "sharedPenalty": {
+              "factor": 1,
+              "count": 1
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              60,
+              50,
+              60
+            ],
+            "sharedPenalty": {
+              "factor": 2,
+              "count": 2
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B05",
+                "subtype": "provocation",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N0",
+            "stats": [
+              80,
+              50,
+              60
+            ],
+            "sharedPenalty": {
+              "factor": 4,
+              "count": 3
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B01",
+                "subtype": "general",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              65,
+              55,
+              60
+            ],
+            "sharedPenalty": {
+              "factor": 1,
+              "count": 0
+            }
+          }
+        },
+        {
+          "classification": {
+            "actions": [
+              {
+                "id": "B06",
+                "subtype": "irrelevant",
+                "weight": 1
+              }
+            ]
+          },
+          "expect": {
+            "node": "N1",
+            "stats": [
+              70,
+              55,
+              60
+            ],
+            "sharedPenalty": {
+              "factor": 1,
+              "count": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "contextualCases162": {
+    "archivedMeetingApology": {
+      "text": "對不起 我下午不應該這樣子跟您說話",
+      "raw": {"units":[{"kind":"B01","target":"general","weight":1,"evidence":"對不起 我下午不應該這樣子跟您說話"}],"topic":"none","topicEvidence":null},
+      "fromStats": [69,59,60],
+      "node": "N2",
+      "stats": [44,69,45]
+    },
+    "archivedDeadlineInquiry": {
+      "text": "那我甚麼時候給你",
+      "raw": {"units":[{"kind":"invalidTaskAnswer","evidence":"那我甚麼時候給你"}],"topic":"major","topicEvidence":null}
+    },
+    "archivedConfirmation": {
+      "text": "好的老師，我會遵守約定。",
+      "raw": {"units":[{"kind":"B04","days":null,"timing":"null","weight":0.8,"evidence":"好的老師，我會遵守約定。"}],"topic":"none","topicEvidence":null}
+    }
+  },
+  "characterCases161": [
+    [[1, 1, 1, 1], [70, 52, 60], 102],
+    [[3, 2, 1, 1], [70, 53, 58], 102],
+    [[6, 4, 6, 6], [70, 60, 56], 112],
+    [[10, 1, 1, 10], [70, 67, 57], 102],
+    [[9, 10, 2, 1], [70, 57, 52], 104],
+    [[5, 2, 10, 5], [70, 59, 58], 120],
+    [[5, 2, 5, 10], [70, 64, 58], 110],
+    [[1, 1, 10, 10], [70, 61, 60], 120]
+  ],
+  "legacySpecVersion": "1.4",
+  "specVersion": "1.5",
+  "cases15": [
+    {
+      "id": "ideal_with_confirmation",
+      "steps": [
+        ["general", "N1", 55, 55, 60],
+        ["meeting", "N2", 30, 65, 45],
+        ["reason", "N3", 20, 80, 25],
+        ["deadline", "N3.6", 15, 85, 0],
+        ["confirm", "N4", 15, 85, 0]
+      ]
+    }
+  ]
+}

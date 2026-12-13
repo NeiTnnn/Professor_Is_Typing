@@ -1,0 +1,548 @@
+{
+  "specVersion": "1.5",
+  "levelId": "xu_professor_01",
+  "contextualRules": {
+    "version": "1.6.2",
+    "inquiry": { "id": "B07", "effects": [0, 0, 0], "maxAdditionalHintLevels": 1 }
+  },
+  "narrativeBalance": {
+    "version": "1.6.3",
+    "meetingWeightExclusive": 0.3,
+    "meetingAngerMax": 55,
+    "reasonAngerMax": 70,
+    "reconciliationAngerMax": 40,
+    "apologyBonusMax": 5
+  },
+  "characterEffects": {
+    "version": "1.6.1",
+    "academicTradeoff": 3,
+    "resourcePursuitInterval": 2,
+    "resilienceAngerPerPoint": 2
+  },
+  "deltaOrder": [
+    "anger",
+    "trust",
+    "pursuit"
+  ],
+  "nodes": [
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N3.5",
+    "N3.6",
+    "N4",
+    "NF",
+    "NS1",
+    "NS2"
+  ],
+  "initial": {
+    "node": "N0",
+    "anger": 70,
+    "trust": 50,
+    "pursuit": 60,
+    "trustMin": 30,
+    "trustMax": 100,
+    "meeting_resolved": false,
+    "report_resolved": false
+  },
+  "bounds": {
+    "angerMin": 0,
+    "angerFailureAbove": 100,
+    "trust": [
+      0,
+      100
+    ],
+    "pursuit": [
+      0,
+      100
+    ],
+    "unresolvedPursuitMin": 1
+  },
+  "terminal": {
+    "win": {
+      "pursuit": 0,
+      "meeting_resolved": true,
+      "report_resolved": true,
+      "target": "N4"
+    },
+    "failure": {
+      "angerGreaterThan": 100,
+      "target": "NF",
+      "dialogue": "你明天不用來了。",
+      "priorityBeforeWin": true
+    }
+  },
+  "classification": {
+    "minWeight": 0.1,
+    "oneSubtypePerAction": true,
+    "B06Exclusive": true,
+    "rounding": "nearest_ties_away_from_zero_after_weighted_sum"
+  },
+  "transitions": {
+    "regression": false,
+    "maxNormalAdvancesPerTurn": 1,
+    "N0": {
+      "target": "N1",
+      "action": "B01",
+      "minWeight": 0.3,
+      "postAngerMax": 70
+    },
+    "N1": {
+      "target": "N2",
+      "action": "B01",
+      "subtype": "meeting",
+      "minWeight": 0.4,
+      "postAngerMax": 45,
+      "setFlag": "meeting_resolved"
+    },
+    "N2": {
+      "target": "N3",
+      "action": "B02",
+      "subtype": "reasonable",
+      "relevant": true,
+      "explanationTarget": "lateReport",
+      "minWeight": 0.4,
+      "postTrustMin": 70,
+      "postAngerMax": 55,
+      "resetRepetition": [
+        "B04"
+      ]
+    },
+    "N3": {
+      "action": "B04",
+      "minWeight": 0.4,
+      "flagOutcomes": [
+        "accepted",
+        "questioned"
+      ],
+      "setFlag": "report_resolved",
+      "acceptedIfPursuitPositive": {
+        "target": "N3.5",
+        "resetAllRepetition": true,
+        "resetSharedPenaltyStreak": true
+      }
+    },
+    "N3.5": {
+      "normalAdvance": false,
+      "effectSource": "N1"
+    }
+  },
+  "promise": {
+    "deadlineDaysMin": 0,
+    "deadlineDaysMax": 3,
+    "evaluation": "pre_action",
+    "priority": [
+      "accepted",
+      "questioned",
+      "rejected"
+    ],
+    "accepted": {
+      "trustMin": 70,
+      "angerMax": 70
+    },
+    "questioned": {
+      "trustMin": 40,
+      "angerMax": 80
+    }
+  },
+  "repetition": {
+    "mode": "consecutive_action_subtype",
+    "eligibleActions": [
+      "B01",
+      "B02",
+      "B03",
+      "B04"
+    ],
+    "positiveMultipliers": [
+      1,
+      0.5,
+      0
+    ],
+    "fourthAndLater": {
+      "positiveMultiplier": 0,
+      "extraAnger": 5
+    },
+    "retainNegativeEffects": true,
+    "sharedPenalty": {
+      "initialMultiplier": 1,
+      "growthFactor": 2
+    }
+  },
+  "effects": {
+    "B01": {
+      "N0": {
+        "general": [
+          -15,
+          5,
+          0
+        ],
+        "meeting": {
+          "alias": "general"
+        },
+        "lateReport": [
+          -10,
+          5,
+          0
+        ]
+      },
+      "N1": {
+        "general": [
+          -5,
+          0,
+          0
+        ],
+        "meeting": [
+          -25,
+          10,
+          -15
+        ],
+        "lateReport": [
+          -5,
+          0,
+          0
+        ]
+      },
+      "N2": {
+        "general": [
+          -5,
+          0,
+          0
+        ],
+        "meeting": [
+          -5,
+          0,
+          0
+        ],
+        "lateReport": [
+          -10,
+          5,
+          -5
+        ]
+      },
+      "N3": {
+        "any": [
+          -5,
+          0,
+          0
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    },
+    "B02": {
+      "N0": {
+        "reasonable": [
+          -5,
+          5,
+          0
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "contradictory": [
+          10,
+          -5,
+          0
+        ]
+      },
+      "N1": {
+        "reasonable": [
+          -10,
+          5,
+          -5
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "contradictory": [
+          15,
+          -10,
+          5
+        ]
+      },
+      "N2": {
+        "reasonable": [
+          -10,
+          15,
+          -20
+        ],
+        "vague": [
+          -5,
+          0,
+          0
+        ],
+        "contradictory": [
+          10,
+          -15,
+          5
+        ]
+      },
+      "N3": {
+        "reasonable": [
+          0,
+          5,
+          0
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "contradictory": [
+          10,
+          -15,
+          5
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    },
+    "B03": {
+      "N0": {
+        "natural": [
+          -10,
+          0,
+          0
+        ],
+        "excessive": [
+          5,
+          -5,
+          0
+        ]
+      },
+      "N1": {
+        "natural": [
+          -20,
+          0,
+          -5
+        ],
+        "excessive": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "N2": {
+        "natural": [
+          -5,
+          0,
+          0
+        ],
+        "excessive": [
+          5,
+          -5,
+          0
+        ]
+      },
+      "N3": {
+        "natural": [
+          -5,
+          0,
+          0
+        ],
+        "excessive": [
+          15,
+          -5,
+          0
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    },
+    "B04": {
+      "N0": {
+        "reasonable": [
+          5,
+          0,
+          0
+        ],
+        "vague": [
+          5,
+          -5,
+          0
+        ],
+        "unreasonable": [
+          10,
+          -5,
+          5
+        ]
+      },
+      "N1": {
+        "reasonable": [
+          5,
+          0,
+          0
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "unreasonable": [
+          10,
+          -5,
+          5
+        ]
+      },
+      "N2": {
+        "reasonable": [
+          0,
+          5,
+          0
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "unreasonable": [
+          10,
+          -5,
+          5
+        ]
+      },
+      "N3": {
+        "accepted": [
+          -5,
+          5,
+          -65
+        ],
+        "questioned": [
+          0,
+          0,
+          -15
+        ],
+        "rejected": [
+          5,
+          0,
+          5
+        ],
+        "vague": [
+          5,
+          0,
+          0
+        ],
+        "unreasonable": [
+          10,
+          -5,
+          5
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    },
+    "B05": {
+      "N0": {
+        "directInsult": [
+          40,
+          -20,
+          15
+        ]
+      },
+      "N1": {
+        "directInsult": [
+          40,
+          -20,
+          20
+        ]
+      },
+      "N2": {
+        "directInsult": [
+          40,
+          -25,
+          20
+        ]
+      },
+      "N3": {
+        "directInsult": [
+          35,
+          -25,
+          25
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    },
+    "B06": {
+      "N0": {
+        "irrelevant": [
+          5,
+          0,
+          0
+        ]
+      },
+      "N1": {
+        "irrelevant": [
+          5,
+          0,
+          0
+        ]
+      },
+      "N2": {
+        "irrelevant": [
+          5,
+          -5,
+          0
+        ]
+      },
+      "N3": {
+        "irrelevant": [
+          10,
+          -5,
+          5
+        ]
+      },
+      "N3.5": {
+        "inherit": "N1"
+      }
+    }
+  },
+  "provocationBalance": {
+    "version": "1.7.1",
+    "effects": {
+      "N0": [8, 0, 0],
+      "N1": [8, 0, 0],
+      "N2": [8, -5, 0],
+      "N3": [10, -5, 5],
+      "N3.5": [8, 0, 0]
+    }
+  },
+  "feedback": { "minChange": 5, "strongChange": 15, "maxPerTurn": 2 },
+  "flexible": { "maxTransitions": 5, "finalNode": "N3.6", "noActionDeadlinePursuit": -65,
+    "special": { "id": "S01", "probeNode": "NS1", "winNode": "NS2", "failedAnger": 40, "wonPursuit": 0 } },
+  "dialogue": {
+    "emotionalAngerMin": 80,
+    "angerBands": [
+      {
+        "max": 20,
+        "style": "calm"
+      },
+      {
+        "max": 40,
+        "style": "uneasy"
+      },
+      {
+        "max": 60,
+        "style": "stern"
+      },
+      {
+        "max": 80,
+        "style": "angry"
+      },
+      {
+        "max": 100,
+        "style": "furious"
+      }
+    ]
+  }
+}
